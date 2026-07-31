@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "db:init": "node src/scripts/initDb.js"
+    "db:init": "node src/scripts/initDb.js",
+    "render:start": "node src/scripts/initDb.js && node src/server.js"
   },
   "engines": {
     "node": ">=22"

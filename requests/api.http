@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:4000
+@token = PEGAR_TOKEN_AQUI
+
+### Health check
+GET {{baseUrl}}/api/health
+
+### Registrar usuario
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Antony",
+  "email": "antony@example.com",
+  "password": "Clave123"
+}
+
+### Iniciar sesión
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "antony@example.com",
+  "password": "Clave123"
+}
+
+### Obtener usuario actual
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Crear computadora
+POST {{baseUrl}}/api/computadoras
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "codigo": "PC-004",
+  "marca": "Acer",
+  "modelo": "Veriton X",
+  "procesador": "Intel Core i3",
+  "ram_gb": 8,
+  "almacenamiento_gb": 512,
+  "precio": 550.5,
+  "stock": 4,
+  "disponible": true
+}
+
+### Listar computadoras
+GET {{baseUrl}}/api/computadoras
+
+### Buscar por ID
+GET {{baseUrl}}/api/computadoras/1
+
+### Actualizar computadora
+PUT {{baseUrl}}/api/computadoras/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "codigo": "PC-001",
+  "marca": "Lenovo",
+  "modelo": "ThinkCentre M70s Gen 3",
+  "procesador": "Intel Core i7",
+  "ram_gb": 32,
+  "almacenamiento_gb": 1024,
+  "precio": 1099.99,
+  "stock": 7,
+  "disponible": true
+}
+
+### Eliminar computadora
+DELETE {{baseUrl}}/api/computadoras/1
+Authorization: Bearer {{token}}
+
+### Filtrar por marca, disponibilidad y precio
+GET {{baseUrl}}/api/computadoras/buscar?marca=Lenovo&disponible=true&precioMin=400&precioMax=1500
